@@ -1,0 +1,1154 @@
+/* ==========================================================================
+   Clients Section ("WHO WE BUILD TOGETHER WITH.") — Compact Edition
+   Modeled on Asymmetric Architectural Chamfered Logo Matrix
+   Theme: #FFFFFF surface, #0C6B4F green, #C37B09 gold, #161816 ink
+   Fonts: Archivo (title, wordmarks) + DM Sans (paragraph, CTA, micro tags)
+   Breakpoints: 320, 375, 430, 768, 1024, 1280, 1440, 1920
+   ========================================================================== */
+
+.cl-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.cl-bg-layer {
+  position: absolute;
+  inset: 0;
+  background-image: var(--cl-bg-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.1;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cl-inner {
+  position: relative;
+  z-index: 1;
+  padding-block: 26px 32px;
+}
+
+.cl-brand-img {
+  max-width: 130px;
+  max-height: 54px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.cl-orbit-node__crest--img {
+  width: 78% !important;
+  height: 78% !important;
+}
+
+.cl-orbit-node__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* ---------- Pure Topology Network Stage (Center RAP Logo + Orbiting Client Logos) ---------- */
+.cl-topology-band {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cl-topology-stage {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 1 / 0.96;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  overflow: visible;
+}
+
+/* True 1:1 Concentric Circular Orbit Wheel */
+.cl-orbit-wheel {
+  position: relative;
+  z-index: 2;
+  width: 96%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cl-orbit-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cl-orbit-arc {
+  fill: none;
+  transform-origin: 300px 300px;
+}
+
+.cl-orbit-arc--inner {
+  stroke: rgba(22, 24, 22, 0.48);
+  stroke-width: 1.6;
+  stroke-dasharray: 110 44 82 38;
+  animation: clOrbitSpinCw 34s linear infinite;
+}
+
+.cl-orbit-arc--mid {
+  stroke: rgba(12, 107, 79, 0.45);
+  stroke-width: 1.6;
+  stroke-dasharray: 160 56 105 48;
+  animation: clOrbitSpinCcw 46s linear infinite;
+}
+
+.cl-orbit-arc--outer {
+  stroke: rgba(22, 24, 22, 0.36);
+  stroke-width: 1.5;
+  stroke-dasharray: 205 68 135 60;
+  animation: clOrbitSpinCw 60s linear infinite;
+}
+
+.cl-orbit-core-halo {
+  fill: none;
+  stroke: rgba(195, 123, 9, 0.32);
+  stroke-width: 1.4;
+  transform-origin: 300px 300px;
+  animation: clCorePulse 3.6s ease-in-out infinite;
+}
+
+/* Center RAP Venture Logo Hub */
+.cl-orbit-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  width: 48px;
+  height: 48px;
+  padding: 7px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid rgba(12, 107, 79, 0.35);
+  box-shadow:
+    0 0 0 6px rgba(57, 201, 88, 0.09),
+    0 14px 32px rgba(12, 107, 79, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 240ms ease, box-shadow 240ms ease;
+}
+
+.cl-orbit-center:hover {
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow:
+    0 0 0 10px rgba(57, 201, 88, 0.15),
+    0 18px 36px rgba(12, 107, 79, 0.24);
+}
+
+.cl-orbit-center__logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Concentric Track Diameters Exact Match to SVG r=96, 178, 260 / 600 */
+.cl-orbit-track {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.cl-orbit-track--inner {
+  width: 32%;
+  height: 32%;
+  z-index: 5;
+}
+
+.cl-orbit-track--mid {
+  width: 59.3333%;
+  height: 59.3333%;
+  z-index: 4;
+}
+
+.cl-orbit-track--outer {
+  width: 86.6667%;
+  height: 86.6667%;
+  z-index: 3;
+}
+
+.cl-orbit-spinner {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cl-orbit-spinner.is-inner {
+  animation: clOrbitSpinCw 34s linear infinite;
+}
+
+.cl-orbit-spinner.is-mid {
+  animation: clOrbitSpinCcw 46s linear infinite;
+}
+
+.cl-orbit-spinner.is-outer {
+  animation: clOrbitSpinCw 60s linear infinite;
+}
+
+.cl-orbit-spinner:has(.cl-orbit-node:hover),
+.cl-orbit-spinner:has(.cl-orbit-node:hover) .cl-orbit-counter {
+  animation-play-state: paused;
+}
+
+.cl-orbit-arm {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--angle, 0deg));
+  pointer-events: none;
+}
+
+.cl-orbit-anchor {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(calc(-1 * var(--angle, 0deg)));
+  pointer-events: auto;
+}
+
+.cl-orbit-counter.is-inner {
+  animation: clOrbitSpinCcw 34s linear infinite;
+}
+
+.cl-orbit-counter.is-mid {
+  animation: clOrbitSpinCw 46s linear infinite;
+}
+
+.cl-orbit-counter.is-outer {
+  animation: clOrbitSpinCcw 60s linear infinite;
+}
+
+/* Orbiting Client Logo Medallions */
+.cl-orbit-node {
+  width: 38px;
+  height: 38px;
+  padding: 4px 3px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid rgba(22, 24, 22, 0.16);
+  box-shadow: 0 8px 20px rgba(11, 15, 20, 0.09);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5px;
+  text-align: center;
+  color: #161816;
+  cursor: pointer;
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.cl-orbit-node:hover {
+  transform: scale(1.12);
+  border-color: var(--node-accent, #0c6b4f);
+  box-shadow: 0 14px 28px rgba(12, 107, 79, 0.22);
+}
+
+.cl-orbit-node__crest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  color: #161816;
+  flex-shrink: 0;
+}
+
+.cl-orbit-node__crest svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cl-orbit-node__name {
+  font-family: var(--font-display);
+  font-size: 5px;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  color: #161816;
+  max-width: 10ch;
+}
+
+@keyframes clOrbitSpinCw {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes clOrbitSpinCcw {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes clCorePulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .cl-orbit-arc--inner,
+  .cl-orbit-arc--mid,
+  .cl-orbit-arc--outer,
+  .cl-orbit-core-halo,
+  .cl-orbit-spinner,
+  .cl-orbit-counter {
+    animation: none;
+  }
+}
+
+.cl-matrix-divider {
+  width: 100%;
+  height: 1px;
+  margin: 28px 0 24px;
+  background: linear-gradient(90deg,
+      rgba(22, 24, 22, 0.04) 0%,
+      rgba(12, 107, 79, 0.22) 50%,
+      rgba(22, 24, 22, 0.04) 100%);
+}
+
+.cl-matrix {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-items: start;
+}
+
+/* Mobile-first (<768px): Compact editorial header, copy & CTA above 2x4 tile grid */
+.cl-head-cell {
+  grid-column: 1 / -1;
+}
+
+.cl-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.cl-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.028em;
+  text-transform: uppercase;
+  color: #161816;
+}
+
+.cl-title span {
+  color: #0c6b4f;
+}
+
+.cl-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid #c37b09;
+  color: #c37b09;
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+.cl-copy-cell {
+  grid-column: 1 / -1;
+}
+
+.cl-desc {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #4c514d;
+  max-width: 52ch;
+}
+
+.cl-cta-cell {
+  grid-column: 1 / -1;
+  margin-bottom: 6px;
+}
+
+.cl-cta-btn {
+  padding: 8px 16px;
+  font-size: 12.5px;
+}
+
+/* ---------- Compact Chamfered Architectural Tile Frames ---------- */
+.cl-tile-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.72 / 1;
+  padding: 1px;
+  background: rgba(22, 24, 22, 0.14);
+  transition: background-color 200ms ease, transform 220ms ease;
+}
+
+.cl-tile-wrap:hover {
+  background: #0c6b4f;
+  transform: translateY(-2px);
+}
+
+.cl-cut-tr,
+.cl-cut-tr .cl-tile-face {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+
+.cl-cut-bl,
+.cl-cut-bl .cl-tile-face {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+
+.cl-cut-br,
+.cl-cut-br .cl-tile-face {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+}
+
+.cl-tile-face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 200ms ease;
+}
+
+.cl-tile-wrap:hover .cl-tile-face {
+  background: #f8fbf9;
+}
+
+/* ---------- Compact Geometric Brand Marks ---------- */
+.cl-brand-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 3px;
+  color: #161816;
+  transition: transform 180ms ease;
+}
+
+.cl-tile-wrap:hover .cl-brand-lockup {
+  transform: translateY(-4px);
+}
+
+.cl-brand-svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.cl-brand-svg--wide {
+  width: 40px;
+  height: 22px;
+}
+
+.cl-brand-name {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #161816;
+  line-height: 1.05;
+}
+
+.cl-brand-name--compact {
+  text-transform: lowercase;
+  font-size: 10.5px;
+  letter-spacing: -0.02em;
+}
+
+.cl-brand-name--serif-free {
+  font-size: 12px;
+  letter-spacing: -0.03em;
+}
+
+.cl-brand-sub {
+  font-family: var(--font-body);
+  font-size: 7.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #6b7280;
+  line-height: 1;
+}
+
+.cl-brand-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #161816;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+}
+
+.cl-brand-lockup--stacked {
+  gap: 0;
+}
+
+.cl-brand-slab {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+  color: #161816;
+}
+
+.cl-brand-slab--sub {
+  font-size: 12px;
+  color: #0c6b4f;
+}
+
+.cl-brand-inline-word {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #161816;
+}
+
+.cl-tile-sector {
+  position: absolute;
+  bottom: 4px;
+  left: 6px;
+  right: 6px;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 8.5px;
+  font-weight: 600;
+  color: #0c6b4f;
+  opacity: 0;
+  transform: translateY(2px);
+  transition: opacity 180ms ease, transform 180ms ease;
+  pointer-events: none;
+}
+
+.cl-tile-wrap:hover .cl-tile-sector {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   8-Breakpoint Responsive System (320, 375, 430, 768, 1024, 1280, 1440, 1920)
+   ========================================================================== */
+
+/* 2. Mobile: 375px */
+@media (min-width: 375px) {
+  .cl-orbit-center {
+    width: 56px;
+    height: 56px;
+    padding: 8px;
+  }
+
+  .cl-orbit-node {
+    width: 46px;
+    height: 46px;
+  }
+
+  .cl-orbit-node__crest {
+    width: 15px;
+    height: 15px;
+  }
+
+  .cl-orbit-node__name {
+    font-size: 5.8px;
+  }
+
+  .cl-matrix {
+    gap: 10px;
+  }
+
+  .cl-title {
+    font-size: 26px;
+  }
+
+  .cl-brand-svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .cl-brand-name {
+    font-size: 10.5px;
+  }
+}
+
+/* 3. Mobile Large: 430px */
+@media (min-width: 430px) {
+  .cl-inner {
+    padding-block: 30px 36px;
+  }
+
+  .cl-orbit-center {
+    width: 68px;
+    height: 68px;
+    padding: 10px;
+  }
+
+  .cl-orbit-node {
+    width: 54px;
+    height: 54px;
+    gap: 2px;
+  }
+
+  .cl-orbit-node__crest {
+    width: 17px;
+    height: 17px;
+  }
+
+  .cl-orbit-node__name {
+    font-size: 6.4px;
+  }
+
+  .cl-matrix-divider {
+    margin: 32px 0 28px;
+  }
+
+  .cl-matrix {
+    gap: 11px;
+  }
+
+  .cl-title {
+    font-size: 29px;
+  }
+
+  .cl-desc {
+    font-size: 13px;
+  }
+
+  .cl-brand-svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .cl-brand-name {
+    font-size: 11px;
+  }
+}
+
+/* 4. Tablet: 768px — Editorial strip above clean 4x2 (8 tiles) grid */
+@media (min-width: 768px) {
+  .cl-inner {
+    padding-block: 34px 40px;
+  }
+
+  .cl-topology-stage {
+    aspect-ratio: 1.62 / 1;
+  }
+
+  .cl-orbit-wheel {
+    width: auto;
+    height: 94%;
+  }
+
+  .cl-orbit-center {
+    width: 80px;
+    height: 80px;
+    padding: 12px;
+  }
+
+  .cl-orbit-node {
+    width: 56px;
+    height: 56px;
+    gap: 2px;
+  }
+
+  .cl-orbit-node__crest {
+    width: 18px;
+    height: 18px;
+  }
+
+  .cl-orbit-node__name {
+    font-size: 6.5px;
+  }
+
+  .cl-matrix-divider {
+    margin: 36px 0 32px;
+  }
+
+  .cl-matrix {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .cl-head-cell {
+    grid-column: 1 / 3;
+    grid-row: 1;
+  }
+
+  .cl-title {
+    font-size: 30px;
+  }
+
+  .cl-title-row {
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  .cl-copy-cell {
+    grid-column: 3 / 5;
+    grid-row: 1;
+  }
+
+  .cl-cta-cell {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-bottom: 4px;
+  }
+
+  .cl-tile-wrap {
+    aspect-ratio: 1.68 / 1;
+  }
+}
+
+/* 5. Laptop: 1024px — Compact 5x3 Asymmetric Checkerboard Matrix */
+@media (min-width: 1024px) {
+  .cl-inner {
+    padding-block: 38px 44px;
+  }
+
+  .cl-topology-stage {
+    max-width: 980px;
+    aspect-ratio: 1.72 / 1;
+  }
+
+  .cl-orbit-center {
+    width: 98px;
+    height: 98px;
+    padding: 15px;
+  }
+
+  .cl-orbit-node {
+    width: 66px;
+    height: 66px;
+    gap: 3px;
+  }
+
+  .cl-orbit-node__crest {
+    width: 21px;
+    height: 21px;
+  }
+
+  .cl-orbit-node__name {
+    font-size: 7.5px;
+  }
+
+  .cl-matrix-divider {
+    margin: 42px 0 36px;
+  }
+
+  .cl-matrix {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .cl-head-cell {
+    grid-column: 2 / 5;
+    grid-row: 1;
+    padding: 2px 0 0 14px;
+    align-self: start;
+  }
+
+  .cl-title {
+    font-size: 34px;
+  }
+
+  .cl-copy-cell {
+    grid-column: 1 / 3;
+    grid-row: 2;
+    padding-top: 6px;
+    padding-right: 10px;
+    align-self: start;
+  }
+
+  .cl-desc {
+    max-width: 30ch;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .cl-cta-cell {
+    grid-column: 3 / 4;
+    grid-row: 3;
+    margin: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding-bottom: 4px;
+  }
+
+  .cl-cta-btn {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .cl-area-c1 {
+    grid-column: 1 / 2;
+    grid-row: 1;
+  }
+
+  .cl-area-c2 {
+    grid-column: 5 / 6;
+    grid-row: 1;
+  }
+
+  .cl-area-c3 {
+    grid-column: 3 / 4;
+    grid-row: 2;
+  }
+
+  .cl-area-c4 {
+    grid-column: 5 / 6;
+    grid-row: 2;
+  }
+
+  .cl-area-c5 {
+    grid-column: 1 / 2;
+    grid-row: 3;
+  }
+
+  .cl-area-c6 {
+    grid-column: 2 / 3;
+    grid-row: 3;
+  }
+
+  .cl-area-c7 {
+    grid-column: 4 / 5;
+    grid-row: 3;
+  }
+
+  .cl-area-c8 {
+    grid-column: 5 / 6;
+    grid-row: 3;
+  }
+
+  .cl-tile-wrap {
+    aspect-ratio: 1.62 / 1;
+  }
+
+  .cl-cut-tr,
+  .cl-cut-tr .cl-tile-face {
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  }
+
+  .cl-cut-bl,
+  .cl-cut-bl .cl-tile-face {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  }
+
+  .cl-cut-br,
+  .cl-cut-br .cl-tile-face {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
+  }
+
+  .cl-brand-svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .cl-brand-name {
+    font-size: 11px;
+  }
+
+  .cl-brand-slab {
+    font-size: 15.5px;
+  }
+
+  .cl-brand-slab--sub {
+    font-size: 13.5px;
+  }
+}
+
+/* 6. Desktop: 1280px */
+@media (min-width: 1280px) {
+  .cl-inner {
+    padding-block: 44px 50px;
+  }
+
+  .cl-topology-stage {
+    max-width: 1140px;
+  }
+
+  .cl-orbit-center {
+    width: 112px;
+    height: 112px;
+    padding: 18px;
+  }
+
+  .cl-orbit-node {
+    width: 74px;
+    height: 74px;
+  }
+
+  .cl-orbit-node__crest {
+    width: 23px;
+    height: 23px;
+  }
+
+  .cl-orbit-node__name {
+    font-size: 8px;
+  }
+
+  .cl-matrix {
+    gap: 14px;
+  }
+
+  .cl-head-cell {
+    padding-left: 18px;
+  }
+
+  .cl-title {
+    font-size: 40px;
+  }
+
+  .cl-desc {
+    font-size: 13.5px;
+    max-width: 31ch;
+  }
+
+  .cl-cta-btn {
+    padding: 9px 18px;
+    font-size: 12.5px;
+  }
+
+  .cl-brand-svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .cl-brand-svg--wide {
+    width: 54px;
+    height: 28px;
+  }
+
+  .cl-brand-name {
+    font-size: 12px;
+  }
+
+  .cl-brand-name--serif-free {
+    font-size: 15px;
+  }
+
+  .cl-brand-slab {
+    font-size: 18px;
+  }
+
+  .cl-brand-slab--sub {
+    font-size: 15.5px;
+  }
+}
+
+/* 7. Large Desktop: 1440px */
+@media (min-width: 1440px) {
+  .cl-inner {
+    padding-block: 48px 56px;
+  }
+
+  .cl-topology-stage {
+    max-width: 1280px;
+  }
+
+  .cl-orbit-center {
+    width: 122px;
+    height: 122px;
+    padding: 20px;
+  }
+
+  .cl-orbit-node {
+    width: 82px;
+    height: 82px;
+  }
+
+  .cl-orbit-node__crest {
+    width: 25px;
+    height: 25px;
+  }
+
+  .cl-orbit-node__name {
+    font-size: 8.5px;
+  }
+
+  .cl-matrix {
+    gap: 16px;
+  }
+
+  .cl-head-cell {
+    padding-left: 24px;
+  }
+
+  .cl-title {
+    font-size: 44px;
+  }
+
+  .cl-desc {
+    font-size: 14px;
+  }
+
+  .cl-brand-svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .cl-brand-name {
+    font-size: 12.5px;
+  }
+}
+
+/* 8. Extra Large: 1920px */
+@media (min-width: 1920px) {
+  .cl-inner {
+    padding-block: 56px 64px;
+  }
+
+  .cl-topology-stage {
+    max-width: 1560px;
+  }
+
+  .cl-orbit-center {
+    width: 142px;
+    height: 142px;
+    padding: 22px;
+  }
+
+  .cl-orbit-node {
+    width: 94px;
+    height: 94px;
+    gap: 4px;
+  }
+
+  .cl-orbit-node__crest {
+    width: 28px;
+    height: 28px;
+  }
+
+  .cl-orbit-node__name {
+    font-size: 9.5px;
+  }
+
+  .cl-matrix-divider {
+    margin: 52px 0 44px;
+  }
+
+  .cl-matrix {
+    gap: 20px;
+  }
+
+  .cl-head-cell {
+    padding-left: 32px;
+  }
+
+  .cl-title {
+    font-size: 52px;
+  }
+
+  .cl-pill-tag {
+    font-size: 10.5px;
+    padding: 5px 12px;
+  }
+
+  .cl-desc {
+    font-size: 15px;
+    max-width: 33ch;
+  }
+
+  .cl-cta-btn {
+    padding: 11px 22px;
+    font-size: 13.5px;
+  }
+
+  .cl-brand-svg {
+    width: 42px;
+    height: 42px;
+  }
+
+  .cl-brand-svg--wide {
+    width: 66px;
+    height: 34px;
+  }
+
+  .cl-brand-name {
+    font-size: 14px;
+  }
+
+  .cl-brand-sub {
+    font-size: 9px;
+  }
+
+  .cl-brand-slab {
+    font-size: 21px;
+  }
+
+  .cl-brand-slab--sub {
+    font-size: 18px;
+  }
+
+  .cl-tile-sector {
+    font-size: 10px;
+    bottom: 6px;
+  }
+}

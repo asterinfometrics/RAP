@@ -1,0 +1,380 @@
+/* ==========================================================================
+   Site Footer — Responsive 8-Breakpoint Architectural Band (320px–1920px)
+   Uses sage-concrete surface #e6ece5 so RAP Venture logo sits with no border/box,
+   and extends beneath mobile curved bottom navbar padding seamlessly.
+   ========================================================================== */
+
+.site-footer-bleed {
+  width: auto;
+  margin-inline: -12px;
+  margin-bottom: -36px;
+}
+
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  border-top: 1px solid rgba(22, 24, 22, 0.12);
+  color: #161816;
+  font-family: var(--font-body);
+}
+
+.site-footer__bg {
+  position: absolute;
+  inset: 0;
+  background-image: var(--footer-bg-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.site-footer__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 0 auto;
+  padding: 36px 14px 28px;
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+.site-footer__brand-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.site-footer__logo-link {
+  display: inline-flex;
+  align-items: center;
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+.site-footer__logo {
+  display: block;
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+}
+
+.site-footer__tagline {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #242925;
+  max-width: 36ch;
+}
+
+.site-footer__socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.site-footer__social-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(12, 107, 79, 0.35);
+  background: rgba(255, 255, 255, 0.92);
+  color: #0c6b4f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.site-footer__social-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.site-footer__social-btn:hover {
+  transform: translateY(-2px);
+  background: #0c6b4f;
+  border-color: #0c6b4f;
+  color: #ffffff;
+}
+
+.site-footer__col-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0c6b4f;
+}
+
+.site-footer__links,
+.site-footer__contact-list,
+.site-footer__policies {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.site-footer__links a,
+.site-footer__contact-list a,
+.site-footer__contact-list span {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #161816;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.site-footer__links a:hover,
+.site-footer__contact-list a:hover {
+  color: #0c6b4f;
+  text-decoration: underline;
+}
+
+.site-footer__contact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.site-footer__contact-list svg {
+  font-size: 16px;
+  color: #0c6b4f;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.site-footer__policy-link {
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #161816;
+  cursor: pointer;
+  text-align: left;
+  transition: color 160ms ease;
+}
+
+.site-footer__policy-link:hover,
+.site-footer__policy-link.is-active {
+  color: #0c6b4f;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.site-footer__policy-drawer {
+  margin-top: 22px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1.5px solid #181a18;
+  background: #ffffff;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.site-footer__policy-drawer strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: #0c6b4f;
+  margin-bottom: 4px;
+}
+
+.site-footer__policy-drawer p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #242925;
+}
+
+.site-footer__policy-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(22, 24, 22, 0.2);
+  background: #f1f2ef;
+  color: #161816;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.site-footer__policy-close:hover {
+  background: #0c6b4f;
+  border-color: #0c6b4f;
+  color: #ffffff;
+}
+
+.site-footer__bottom {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(195, 123, 9, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.site-footer__bottom p {
+  font-size: 13px;
+  color: #242925;
+}
+
+.site-footer__rera-tag {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0c6b4f;
+}
+
+/* ==========================================================================
+   8 Explicit Breakpoints (320, 375, 430, 768, 1024, 1280, 1440, 1920)
+   ========================================================================== */
+
+/* 2. Mobile: 375px */
+@media (min-width: 375px) {
+  .site-footer-bleed {
+    margin-inline: -14px;
+    margin-bottom: -40px;
+  }
+
+  .site-footer__inner {
+    padding: 40px 16px 30px;
+  }
+}
+
+/* 3. Mobile Large: 430px */
+@media (min-width: 430px) {
+  .site-footer-bleed {
+    margin-inline: -18px;
+    margin-bottom: -44px;
+  }
+
+  .site-footer__inner {
+    padding: 44px 20px 32px;
+  }
+
+  .site-footer__links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px 14px;
+  }
+}
+
+/* 4. Tablet: 768px */
+@media (min-width: 768px) {
+  .site-footer-bleed {
+    margin-inline: -24px;
+    margin-bottom: -48px;
+  }
+
+  .site-footer__inner {
+    padding: 52px 28px 34px;
+  }
+
+  .site-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 28px;
+  }
+
+  .site-footer__bottom {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* 5. Laptop: 1024px (Top Navbar layout active) */
+@media (min-width: 1024px) {
+  .site-footer-bleed {
+    margin-inline: -24px;
+    margin-bottom: -56px;
+  }
+
+  .site-footer__inner {
+    padding: 56px 36px 34px;
+  }
+
+  .site-footer__grid {
+    grid-template-columns: 1.45fr 1fr 1.15fr 0.9fr;
+    gap: 28px;
+  }
+
+  .site-footer__links {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* 6. Desktop: 1280px */
+@media (min-width: 1280px) {
+  .site-footer-bleed {
+    margin-inline: -28px;
+    margin-bottom: -64px;
+  }
+
+  .site-footer__inner {
+    padding: 64px 52px 38px;
+  }
+
+  .site-footer__grid {
+    gap: 40px;
+  }
+}
+
+/* 7. Large Desktop: 1440px */
+@media (min-width: 1440px) {
+  .site-footer-bleed {
+    margin-inline: -36px;
+    margin-bottom: -72px;
+  }
+
+  .site-footer__inner {
+    padding: 72px 64px 40px;
+  }
+
+  .site-footer__logo {
+    height: 40px;
+  }
+}
+
+/* 8. Extra Large: 1920px */
+@media (min-width: 1920px) {
+  .site-footer-bleed {
+    margin-inline: -56px;
+    margin-bottom: -84px;
+  }
+
+  .site-footer__inner {
+    padding: 80px 84px 48px;
+  }
+
+  .site-footer__tagline,
+  .site-footer__links a,
+  .site-footer__contact-list a,
+  .site-footer__contact-list span,
+  .site-footer__policy-link {
+    font-size: 14.5px;
+  }
+}

@@ -1,0 +1,228 @@
+/* ==========================================================================
+   AboutFoundersSection — Co-Founders & Leadership Showcase
+   Breakpoints: 320, 375, 430, 768, 1024, 1280, 1440, 1920
+   ========================================================================== */
+
+.ab-founders-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.ab-founder-card {
+  background: #ffffff;
+  border: 1.5px solid rgba(22, 24, 22, 0.14);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform 220ms ease, border-color 220ms ease;
+}
+
+.ab-founder-card:hover {
+  transform: translateY(-3px);
+  border-color: #0c6b4f;
+}
+
+.ab-founder-media {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: #edf3ee;
+  border-bottom: 1px solid rgba(22, 24, 22, 0.1);
+}
+
+.ab-founder-media.is-portrait {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-top: 12px;
+}
+
+.ab-founder-media.is-portrait img {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
+}
+
+.ab-founder-media.is-architectural img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.84) contrast(1.04);
+  display: block;
+}
+
+.ab-founder-monogram {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(12, 107, 79, 0.92);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ab-founder-tenure {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(12, 107, 79, 0.28);
+  color: #0c6b4f;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.ab-founder-body {
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ab-founder-head {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ab-founder-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 800;
+  color: #161816;
+}
+
+.ab-founder-head span {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0c6b4f;
+}
+
+.ab-founder-bio {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: #4c514d;
+}
+
+.ab-founder-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(22, 24, 22, 0.08);
+}
+
+.ab-founder-tag {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #f3f6f4;
+  border: 1px solid rgba(12, 107, 79, 0.16);
+  color: #161816;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* 2. Mobile: 375px */
+@media (min-width: 375px) {
+  .ab-founder-media {
+    height: 240px;
+  }
+}
+
+/* 3. Mobile Large: 430px */
+@media (min-width: 430px) {
+  .ab-founder-media {
+    height: 260px;
+  }
+}
+
+/* 4. Tablet: 768px */
+@media (min-width: 768px) {
+  .ab-founders-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .ab-founder-media {
+    height: 250px;
+  }
+}
+
+/* 5. Laptop: 1024px */
+@media (min-width: 1024px) {
+  .ab-founder-media {
+    height: 285px;
+  }
+
+  .ab-founder-body {
+    padding: 22px;
+  }
+}
+
+/* 6. Desktop: 1280px */
+@media (min-width: 1280px) {
+  .ab-founders-grid {
+    gap: 26px;
+  }
+
+  .ab-founder-media {
+    height: 310px;
+  }
+
+  .ab-founder-head h3 {
+    font-size: 21px;
+  }
+}
+
+/* 7. Large Desktop: 1440px */
+@media (min-width: 1440px) {
+  .ab-founder-media {
+    height: 335px;
+  }
+}
+
+/* 8. Extra Large: 1920px */
+@media (min-width: 1920px) {
+  .ab-founder-media {
+    height: 380px;
+  }
+
+  .ab-founder-head h3 {
+    font-size: 24px;
+  }
+
+  .ab-founder-bio {
+    font-size: 15px;
+  }
+}

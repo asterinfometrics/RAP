@@ -1,0 +1,899 @@
+/* ==========================================================================
+   About Hero Section (Section 2 on HomePage & Top Hero on AboutPage)
+   Unified with Section 1 (HeroSection) & Section 3 (PortfolioCatalogSection):
+   - Base canvas: #f1f2ef
+   - Sage-green polygon: #b8cfb8 -> #a5c3a7
+   - White 1px architectural blueprint gridlines
+   - Fonts: Archivo (kicker & heading) + DM Sans (paragraph & buttons)
+   - Borders & ink: #161816 / #181a18 / #141614 / #0c6b4f / #39c958
+   - Breakpoints: 320, 375, 430, 768, 1024, 1280, 1440, 1920
+   ========================================================================== */
+
+.about-hero-bleed {
+  width: auto;
+  margin-inline: -12px;
+}
+
+.about-hero-bleed--top {
+  margin-top: -90px;
+}
+
+.about-hero-bleed--top .about-hero__inner {
+  padding-top: 108px;
+}
+
+.about-hero-bleed--top .about-hero {
+  border-top: none;
+}
+
+.about-hero {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  color: #161816;
+  font-family: var(--font-body);
+  border-top: 1px solid rgba(22, 24, 22, 0.08);
+}
+
+/* ---------- Inner Container & Grid ---------- */
+.about-hero__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin: 0 auto;
+  padding: 36px 14px 44px;
+}
+
+.about-hero__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+/* ---------- Left Editorial Copy Column ---------- */
+.about-hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  min-width: 0;
+}
+
+.about-hero__title {
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: #161816;
+  margin: 0 0 16px;
+}
+
+.about-hero__title span {
+  color: #0c6b4f;
+}
+
+.about-hero__desc {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #242925;
+  max-width: 52ch;
+  margin: 0 0 20px;
+}
+
+/* ---------- Trust & Verification Logo Marquee Above Actions ---------- */
+.about-marquee {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 6px 0 14px;
+  margin-bottom: 10px;
+  -webkit-mask-image: linear-gradient(90deg,
+      transparent 0%,
+      #000000 6%,
+      #000000 94%,
+      transparent 100%);
+  mask-image: linear-gradient(90deg,
+      transparent 0%,
+      #000000 6%,
+      #000000 94%,
+      transparent 100%);
+}
+
+.about-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: aboutMarqueeScroll 28s linear infinite;
+  will-change: transform;
+}
+
+.about-marquee:hover .about-marquee__track {
+  animation-play-state: paused;
+}
+
+.about-marquee__group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 10px;
+  flex-shrink: 0;
+}
+
+.about-marquee__card {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: auto;
+  padding: 9px 14px;
+  border-radius: 13px;
+  background: #ffffff;
+  border: 1px solid rgba(22, 24, 22, 0.06);
+  text-align: left;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about-marquee__card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(57, 201, 88, 0.55);
+}
+
+.about-marquee__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  color: #c37b09;
+  flex-shrink: 0;
+}
+
+.about-marquee__icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.about-marquee__label {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #161816;
+  white-space: nowrap;
+}
+
+@keyframes aboutMarqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .about-marquee__track {
+    animation: none;
+  }
+}
+
+.about-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ---------- Proof & Recognition Strip Above Buttons ---------- */
+.about-hero__proof-strip {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 10px;
+  padding: 14px 0;
+  margin-bottom: 18px;
+  border-top: 1px solid rgba(22, 24, 22, 0.08);
+  border-bottom: 1px solid rgba(22, 24, 22, 0.08);
+}
+
+.about-proof-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.about-proof-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+@media (max-width: 429px) {
+  .about-proof-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .about-proof-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .about-proof-label,
+  .about-proof-meta small,
+  .about-proof-forbes small {
+    font-size: 9.5px;
+  }
+
+  .about-proof-forbes strong {
+    font-size: 10px;
+  }
+
+  .about-proof-rating strong {
+    font-size: 11.5px;
+  }
+
+  .about-proof-stars {
+    font-size: 10px;
+  }
+}
+
+@media (min-width: 768px) {
+  .about-hero__proof-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 18px;
+  }
+
+  .about-proof-item {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    gap: 10px;
+  }
+
+  .about-proof-meta {
+    align-items: flex-start;
+  }
+}
+
+.about-proof-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #edf2f8;
+  border: 3px solid #e4ebf4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.about-proof-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.about-proof-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #4b5563;
+  line-height: 1.2;
+}
+
+.about-proof-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.about-proof-stars {
+  font-size: 12.5px;
+  color: #f5b400;
+  letter-spacing: 0.5px;
+  line-height: 1;
+}
+
+.about-proof-stars .is-half {
+  opacity: 0.45;
+}
+
+.about-proof-rating strong {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  color: #161816;
+}
+
+.about-proof-meta small,
+.about-proof-forbes small {
+  font-size: 10.5px;
+  color: #5b625d;
+  line-height: 1.2;
+}
+
+.about-proof-forbes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+}
+
+.about-proof-forbes__badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 4px;
+  color: #4b5563;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+
+.about-proof-forbes strong {
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #161816;
+  line-height: 1.25;
+}
+
+.about-hero__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(57, 201, 88, 0.35);
+  background: #0c6b4f;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.about-hero__btn svg {
+  color: #ffffff;
+  font-size: 15px;
+  transition: transform 0.2s ease;
+}
+
+.about-hero__btn:hover {
+  transform: translateY(-2px);
+  background: #09583f;
+  border-color: rgba(57, 201, 88, 0.65);
+}
+
+.about-hero__btn:hover svg {
+  transform: translateX(3px);
+}
+
+.about-hero__btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(12, 107, 79, 0.3);
+  background: rgba(255, 255, 255, 0.94);
+  color: #0c6b4f;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease,
+    transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about-hero__btn-secondary:hover {
+  transform: translateY(-2px);
+  border-color: rgba(57, 201, 88, 0.45);
+  color: #ffffff;
+  background: #0c6b4f;
+}
+
+.about-hero__btn:focus-visible,
+.about-hero__btn-secondary:focus-visible {
+  outline: 2px solid #0c6b4f;
+  outline-offset: 2px;
+}
+
+/* ---------- Right 3 Staggered Architectural Photo Strips ---------- */
+.about-hero__gallery {
+  position: relative;
+  min-width: 0;
+}
+
+.about-hero__strips {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-items: start;
+}
+
+.about-hero__strip {
+  position: relative;
+  margin: 0;
+  height: 175px;
+  border-radius: 14px;
+  border: 1.5px solid #181a18;
+  overflow: hidden;
+  background: #161816;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.about-hero__strip:hover {
+  transform: translateY(-3px);
+  border-color: #0c6b4f;
+}
+
+.about-hero__strip.is-low {
+  margin-top: 24px;
+}
+
+.about-hero__strip.is-mid {
+  margin-top: 12px;
+}
+
+.about-hero__strip.is-high {
+  margin-top: 0;
+}
+
+.about-hero__strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-hero__strip:hover img {
+  transform: scale(1.06);
+}
+
+/* Distinct architectural crops for each vertical strip */
+.about-hero__strip img.is-crop-exterior {
+  object-position: 78% 42%;
+}
+
+.about-hero__strip img.is-crop-interior {
+  object-position: 36% 58%;
+}
+
+.about-hero__strip img.is-crop-courtyard {
+  object-position: 50% 44%;
+}
+
+/* Mobile sage polygon sweep */
+@media (max-width: 767px) {
+  .about-hero__sage-polygon {
+    clip-path: polygon(0% 56%, 100% 34%, 100% 100%, 0% 100%);
+  }
+}
+
+/* ==========================================================================
+   8 Explicit Responsive Breakpoint Adjustments (320px–1920px)
+   Exact container widths, paddings & heading scales matched to Sections 1 & 3
+   ========================================================================== */
+
+/* 2. Mobile: 375px */
+@media (min-width: 375px) {
+  .about-hero-bleed {
+    margin-inline: -14px;
+  }
+
+  .about-hero-bleed--top {
+    margin-top: -94px;
+  }
+
+  .about-hero-bleed--top .about-hero__inner {
+    padding-top: 112px;
+  }
+
+  .about-hero__inner {
+    padding: 40px 16px 48px;
+  }
+
+  .about-hero__title {
+    font-size: 30px;
+  }
+
+  .about-hero__strips {
+    gap: 10px;
+  }
+
+  .about-hero__strip {
+    height: 202px;
+  }
+}
+
+/* 3. Mobile Large: 430px */
+@media (min-width: 430px) {
+  .about-hero-bleed {
+    margin-inline: -18px;
+  }
+
+  .about-hero-bleed--top {
+    margin-top: -96px;
+  }
+
+  .about-hero-bleed--top .about-hero__inner {
+    padding-top: 116px;
+  }
+
+  .about-hero__inner {
+    padding: 44px 20px 52px;
+  }
+
+  .about-hero__title {
+    font-size: 35px;
+  }
+
+  .about-marquee__group {
+    gap: 12px;
+    padding-right: 12px;
+  }
+
+  .about-marquee__card {
+    gap: 9px;
+    padding: 10px 16px;
+    border-radius: 14px;
+  }
+
+  .about-marquee__icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .about-marquee__label {
+    font-size: 12.5px;
+  }
+
+  .about-hero__strips {
+    gap: 12px;
+  }
+
+  .about-hero__strip {
+    height: 234px;
+  }
+
+  .about-hero__strip.is-low {
+    margin-top: 30px;
+  }
+
+  .about-hero__strip.is-mid {
+    margin-top: 15px;
+  }
+}
+
+/* 4. Tablet: 768px */
+@media (min-width: 768px) {
+  .about-hero-bleed {
+    margin-inline: -24px;
+  }
+
+  .about-hero-bleed--top {
+    margin-top: -104px;
+  }
+
+  .about-hero-bleed--top .about-hero__inner {
+    padding-top: 124px;
+  }
+
+  .about-hero__inner {
+    max-width: 768px;
+    padding: 52px 28px 60px;
+  }
+
+  .about-hero__grid {
+    grid-template-columns: 0.94fr 1.06fr;
+    gap: 28px;
+  }
+
+  .about-hero__title {
+    font-size: 40px;
+  }
+
+  .about-hero__desc {
+    font-size: 14px;
+  }
+
+  .about-hero__strip {
+    height: 290px;
+  }
+
+  .about-hero__strip.is-low {
+    margin-top: 38px;
+  }
+
+  .about-hero__strip.is-mid {
+    margin-top: 19px;
+  }
+}
+
+/* 5. Laptop: 1024px */
+@media (min-width: 1024px) {
+  .about-hero-bleed {
+    margin-inline: -24px;
+  }
+
+  .about-hero-bleed--top {
+    margin-top: -122px;
+  }
+
+  .about-hero-bleed--top .about-hero__inner {
+    padding-top: 152px;
+  }
+
+  .about-hero__inner {
+    max-width: 1024px;
+    padding: 64px 36px 72px;
+  }
+
+  .about-hero__grid {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 42px;
+  }
+
+  .about-hero__title {
+    font-size: 40px;
+  }
+
+  .about-hero__desc {
+    font-size: 15px;
+  }
+
+  .about-marquee__card {
+    gap: 10px;
+    padding: 10px 18px;
+    border-radius: 14px;
+  }
+
+  .about-marquee__icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .about-marquee__label {
+    font-size: 13px;
+  }
+
+  .about-hero__strips {
+    gap: 14px;
+  }
+
+  .about-hero__strip {
+    height: 350px;
+  }
+
+  .about-hero__strip.is-low {
+    margin-top: 46px;
+  }
+
+  .about-hero__strip.is-mid {
+    margin-top: 23px;
+  }
+}
+
+/* 6. Desktop: 1280px */
+@media (min-width: 1280px) {
+  .about-hero-bleed {
+    margin-inline: -28px;
+  }
+
+  .about-hero-bleed--top {
+    margin-top: -132px;
+  }
+
+  .about-hero-bleed--top .about-hero__inner {
+    padding-top: 168px;
+  }
+
+  .about-hero__inner {
+    max-width: 1280px;
+    padding: 72px 52px 84px;
+  }
+
+  .about-hero__grid {
+    gap: 56px;
+  }
+
+  .about-hero__title {
+    font-size: 40px;
+  }
+
+  .about-hero-bleed--top .about-hero__title {
+    font-size: 46px;
+  }
+
+  .about-hero__strips {
+    gap: 16px;
+  }
+
+  .about-hero__strip {
+    height: 400px;
+  }
+
+  .about-hero__strip.is-low {
+    margin-top: 54px;
+  }
+
+  .about-hero__strip.is-mid {
+    margin-top: 27px;
+  }
+}
+
+/* 7. Large Desktop: 1440px */
+@media (min-width: 1440px) {
+  .about-hero-bleed {
+    margin-inline: -36px;
+  }
+
+  .about-hero-bleed--top {
+    margin-top: -140px;
+  }
+
+  .about-hero-bleed--top .about-hero__inner {
+    padding-top: 184px;
+  }
+
+  .about-hero__inner {
+    max-width: 1440px;
+    padding: 80px 64px 92px;
+  }
+
+  .about-hero__grid {
+    gap: 64px;
+  }
+
+  .about-hero__title {
+    font-size: 40px;
+  }
+
+  .about-hero-bleed--top .about-hero__title {
+    font-size: 50px;
+  }
+
+  .about-hero__desc {
+    font-size: 15.5px;
+  }
+
+  .about-marquee__card {
+    padding: 11px 19px;
+    border-radius: 15px;
+  }
+
+  .about-marquee__icon {
+    width: 25px;
+    height: 25px;
+  }
+
+  .about-marquee__label {
+    font-size: 13.5px;
+  }
+
+  .about-hero__strips {
+    gap: 18px;
+  }
+
+  .about-hero__strip {
+    height: 436px;
+  }
+
+  .about-hero__strip.is-low {
+    margin-top: 60px;
+  }
+
+  .about-hero__strip.is-mid {
+    margin-top: 30px;
+  }
+}
+
+/* 8. Extra Large: 1920px */
+@media (min-width: 1920px) {
+  .about-hero-bleed {
+    margin-inline: -56px;
+  }
+
+  .about-hero-bleed--top {
+    margin-top: -150px;
+  }
+
+  .about-hero-bleed--top .about-hero__inner {
+    padding-top: 204px;
+  }
+
+  .about-hero__inner {
+    max-width: 1840px;
+    padding: 96px 84px 108px;
+  }
+
+  .about-hero__grid {
+    gap: 84px;
+  }
+
+  .about-hero__title {
+    font-size: 40px;
+  }
+
+  .about-hero-bleed--top .about-hero__title {
+    font-size: 58px;
+  }
+
+  .about-hero__desc {
+    font-size: 16.5px;
+  }
+
+  .about-marquee__group {
+    gap: 14px;
+    padding-right: 14px;
+  }
+
+  .about-marquee__card {
+    gap: 11px;
+    padding: 12px 22px;
+    border-radius: 16px;
+  }
+
+  .about-marquee__icon {
+    width: 27px;
+    height: 27px;
+  }
+
+  .about-marquee__label {
+    font-size: 14.5px;
+  }
+
+  .about-hero__btn,
+  .about-hero__btn-secondary {
+    padding: 14px 28px;
+    font-size: 15px;
+  }
+
+  .about-hero__strips {
+    gap: 22px;
+  }
+
+  .about-hero__strip {
+    height: 500px;
+  }
+
+  .about-hero__strip.is-low {
+    margin-top: 68px;
+  }
+
+  .about-hero__strip.is-mid {
+    margin-top: 34px;
+  }
+}

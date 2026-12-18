@@ -1,0 +1,626 @@
+/* ==========================================================================
+   How It Works Section — Minimalist Floating UI Steps & Dashed Flow Path
+   Styled strictly in RAP Venture theme:
+   Canvas: #f1f2ef + subtle sage polygon & architectural blueprint gridlines
+   Palette: #0C6B4F (Emerald), #39C958 (Signal Green), #C37B09 (Gold),
+            #161816 (Ink), #141917 (Dark Card Slate), #FFFFFF (Pure Surface)
+   Fonts: Archivo (headings, step titles) + DM Sans (subtitles, descriptions)
+   Breakpoints: 320, 375, 430, 768, 1024, 1280, 1440, 1920
+   ========================================================================== */
+
+.hiw-bleed {
+  width: auto;
+  margin-inline: -12px;
+}
+
+.hiw-section {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  color: #161816;
+  font-family: var(--font-body);
+  border-top: 1px solid rgba(22, 24, 22, 0.08);
+}
+
+.hiw-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin: 0 auto;
+  padding: 44px 14px 52px;
+}
+
+/* ---------- Centered Header ---------- */
+.hiw-header {
+  text-align: center;
+  max-width: 580px;
+  margin: 0 auto 36px;
+}
+
+.hiw-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #161816;
+}
+
+.hiw-title span {
+  color: #0c6b4f;
+}
+
+.hiw-subtitle {
+  margin: 0 auto;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #363d37;
+  max-width: 48ch;
+}
+
+/* ---------- Steps Track & Dashed Sine Connector ---------- */
+.hiw-track {
+  position: relative;
+}
+
+.hiw-connector-svg {
+  display: none;
+}
+
+.hiw-steps {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.hiw-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: transparent;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+  color: inherit;
+  font-family: inherit;
+}
+
+.hiw-step:focus-visible {
+  outline: 2px solid #0c6b4f;
+  outline-offset: 6px;
+  border-radius: 16px;
+}
+
+/* Soft halo container behind each mini-UI graphic */
+.hiw-visual-stage {
+  position: relative;
+  width: 196px;
+  height: 146px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.96) 35%,
+    rgba(184, 207, 184, 0.22) 72%,
+    transparent 100%
+  );
+  transition: transform 240ms ease;
+}
+
+.hiw-step:hover .hiw-visual-stage,
+.hiw-step.is-active .hiw-visual-stage {
+  transform: translateY(-4px);
+}
+
+/* ---------- Mini-UI Graphic 01: Search Card + Dark Action Strip ---------- */
+.hiw-ui-search {
+  position: relative;
+  width: 158px;
+  height: 118px;
+}
+
+.hiw-ui-search__sheet {
+  width: 136px;
+  margin: 0 auto;
+  padding: 14px 14px 26px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(22, 24, 22, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.hiw-skel-bar {
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: #e5eae5;
+  width: 72%;
+}
+
+.hiw-skel-bar.is-wide {
+  width: 96%;
+  background: #d9e3da;
+}
+
+.hiw-skel-bar.is-short {
+  width: 48%;
+}
+
+.hiw-ui-search__icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: #0c6b4f;
+  border: 1px solid rgba(57, 201, 88, 0.45);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.hiw-ui-search__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.hiw-ui-search__meta strong {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.hiw-ui-search__meta span {
+  font-size: 9.5px;
+  color: #39c958;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* ---------- Mini-UI Graphic 02: Consult Bar Metrics + Emerald Shield ---------- */
+.hiw-ui-consult {
+  position: relative;
+  width: 148px;
+  height: 108px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(22, 24, 22, 0.08);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px 18px 16px;
+}
+
+.hiw-bar {
+  width: 14px;
+  border-radius: 4px;
+  background: #161816;
+}
+
+.hiw-bar--1 { height: 52px; }
+.hiw-bar--2 { height: 22px; background: #c37b09; }
+.hiw-bar--3 { height: 64px; background: #0c6b4f; }
+.hiw-bar--4 { height: 36px; }
+.hiw-bar--5 { height: 44px; background: #0c6b4f; }
+
+.hiw-ui-consult__badge {
+  position: absolute;
+  top: -14px;
+  right: -12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(12, 107, 79, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hiw-ui-consult__badge span {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #0c6b4f;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+/* ---------- Mini-UI Graphic 03: Site Visit Pass Card ---------- */
+.hiw-ui-visit {
+  position: relative;
+  width: 124px;
+  height: 126px;
+  border-radius: 16px;
+  background: linear-gradient(155deg, #141917 0%, #0f2c22 100%);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  color: #ffffff;
+  text-align: left;
+}
+
+.hiw-ui-visit__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hiw-ui-visit__pin {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(57, 201, 88, 0.2);
+  color: #39c958;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+
+.hiw-ui-visit__label {
+  display: flex;
+  flex-direction: column;
+}
+
+.hiw-ui-visit__label small {
+  font-size: 8.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.hiw-ui-visit__label strong {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.hiw-ui-visit__bottom strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.hiw-ui-visit__bottom small {
+  font-size: 9px;
+  color: #39c958;
+  font-weight: 600;
+}
+
+
+/* ---------- Mini-UI Graphic 04: Book / Allotment Seal ---------- */
+.hiw-ui-book {
+  position: relative;
+  width: 142px;
+  height: 116px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(12, 107, 79, 0.22);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.hiw-ui-book__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.hiw-ui-book__check {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: #0c6b4f;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+}
+
+.hiw-ui-book__tag {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(195, 123, 9, 0.14);
+  color: #c37b09;
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hiw-ui-book__lines {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hiw-ui-book__foot {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  color: #0c6b4f;
+}
+
+/* ---------- Step Typography Below Each Graphic ---------- */
+.hiw-step__title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #161816;
+  transition: color 180ms ease;
+}
+
+.hiw-step.is-active .hiw-step__title,
+.hiw-step:hover .hiw-step__title {
+  color: #0c6b4f;
+}
+
+.hiw-step__desc {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.55;
+  color: #4c514d;
+  max-width: 26ch;
+}
+
+/* ---------- Centered Bottom Action Prompt ---------- */
+.hiw-footer-cta {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.hiw-footer-note {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #242925;
+}
+
+.hiw-footer-note strong {
+  font-family: var(--font-display);
+  color: #0c6b4f;
+}
+
+/* ==========================================================================
+   8-Breakpoint Responsive System (320, 375, 430, 768, 1024, 1280, 1440, 1920)
+   ========================================================================== */
+
+/* 2. Mobile: 375px */
+@media (min-width: 375px) {
+  .hiw-bleed {
+    margin-inline: -14px;
+  }
+
+  .hiw-inner {
+    padding: 48px 16px 56px;
+  }
+
+  .hiw-title {
+    font-size: 28px;
+  }
+}
+
+/* 3. Mobile Large: 430px */
+@media (min-width: 430px) {
+  .hiw-bleed {
+    margin-inline: -18px;
+  }
+
+  .hiw-inner {
+    padding: 52px 20px 60px;
+  }
+
+  .hiw-title {
+    font-size: 31px;
+  }
+}
+
+/* 4. Tablet: 768px */
+@media (min-width: 768px) {
+  .hiw-bleed {
+    margin-inline: -24px;
+  }
+
+  .hiw-inner {
+    max-width: 768px;
+    padding: 60px 28px 68px;
+  }
+
+  .hiw-title {
+    font-size: 36px;
+  }
+
+  .hiw-subtitle {
+    font-size: 14px;
+  }
+
+  .hiw-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 28px;
+  }
+}
+
+/* 5. Laptop: 1024px (Full 4-Column Horizontal Wave Flow) */
+@media (min-width: 1024px) {
+  .hiw-bleed {
+    margin-inline: -24px;
+  }
+
+  .hiw-inner {
+    max-width: 1024px;
+    padding: 68px 36px 76px;
+  }
+
+  .hiw-header {
+    margin-bottom: 48px;
+  }
+
+  .hiw-title {
+    font-size: 40px;
+  }
+
+  .hiw-subtitle {
+    font-size: 15px;
+  }
+
+  .hiw-connector-svg {
+    display: block;
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    top: 16px;
+    width: 80%;
+    height: 112px;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .hiw-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .hiw-step__title {
+    font-size: 19px;
+  }
+}
+
+/* 6. Desktop: 1280px */
+@media (min-width: 1280px) {
+  .hiw-bleed {
+    margin-inline: -28px;
+  }
+
+  .hiw-inner {
+    max-width: 1280px;
+    padding: 78px 52px 88px;
+  }
+
+  .hiw-title {
+    font-size: 44px;
+  }
+
+  .hiw-steps {
+    gap: 28px;
+  }
+
+  .hiw-step__title {
+    font-size: 20px;
+  }
+
+  .hiw-step__desc {
+    font-size: 13.5px;
+  }
+}
+
+/* 7. Large Desktop: 1440px */
+@media (min-width: 1440px) {
+  .hiw-bleed {
+    margin-inline: -36px;
+  }
+
+  .hiw-inner {
+    max-width: 1440px;
+    padding: 88px 64px 98px;
+  }
+
+  .hiw-title {
+    font-size: 48px;
+  }
+
+  .hiw-subtitle {
+    font-size: 15.5px;
+  }
+
+  .hiw-steps {
+    gap: 36px;
+  }
+}
+
+/* 8. Extra Large: 1920px */
+@media (min-width: 1920px) {
+  .hiw-bleed {
+    margin-inline: -56px;
+  }
+
+  .hiw-inner {
+    max-width: 1840px;
+    padding: 102px 84px 114px;
+  }
+
+  .hiw-header {
+    max-width: 680px;
+    margin-bottom: 64px;
+  }
+
+  .hiw-title {
+    font-size: 56px;
+  }
+
+  .hiw-subtitle {
+    font-size: 16.5px;
+  }
+
+  .hiw-steps {
+    gap: 48px;
+  }
+
+  .hiw-visual-stage {
+    transform: scale(1.1);
+    margin-bottom: 26px;
+  }
+
+  .hiw-step:hover .hiw-visual-stage,
+  .hiw-step.is-active .hiw-visual-stage {
+    transform: scale(1.1) translateY(-4px);
+  }
+
+  .hiw-step__title {
+    font-size: 23px;
+  }
+
+  .hiw-step__desc {
+    font-size: 15px;
+    max-width: 28ch;
+  }
+}

@@ -1,0 +1,527 @@
+/* ==========================================================================
+   AboutPageHero — Dedicated Architectural Hero Banner for /about
+   Matches Home Hero's sage-green polygon + gold blueprint gridlines canvas
+   Fonts: Archivo (title, metrics, nameplate) + DM Sans (copy, buttons, badges)
+   Breakpoints: 320, 375, 430, 768, 1024, 1280, 1440, 1920
+   ========================================================================== */
+
+.abh-bleed {
+  width: auto;
+  margin-inline: 0 !important;
+  margin-top: 0 !important;
+}
+
+.abh-section {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  background: #085840;
+  color: #ffffff;
+  font-family: var(--font-body);
+  border-radius: 22px;
+  border: 1px solid rgba(195, 123, 9, 0.26);
+  box-shadow: 0 20px 44px rgba(6, 36, 26, 0.14);
+}
+
+.abh-sage-polygon {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  clip-path: polygon(0% 14%, 100% 4%, 100% 82%, 64% 98%, 0% 98%);
+  pointer-events: none;
+}
+
+.abh-gridlines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.abh-gridlines line {
+  stroke: rgba(195, 123, 9, 0.42);
+  stroke-width: 1.1;
+  vector-effect: non-scaling-stroke;
+}
+
+.abh-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin: 0 auto;
+  padding: 36px clamp(20px, 5vw, 72px) 36px;
+}
+
+.abh-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+/* ---------- Left Column ---------- */
+.abh-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.abh-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(12, 107, 79, 0.24);
+  margin-bottom: 14px;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #0c6b4f;
+}
+
+.abh-kicker__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #39c958;
+}
+
+.abh-title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: 29px;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  color: #ffffff;
+}
+
+.abh-desc {
+  margin: 0 0 20px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 54ch;
+}
+
+.abh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.abh-btn-primary,
+.abh-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.abh-btn-primary {
+  background: #0c6b4f;
+  color: #ffffff;
+  border: 1px solid rgba(57, 201, 88, 0.35);
+}
+
+.abh-btn-primary:hover {
+  transform: translateY(-2px);
+  background: #09583f;
+}
+
+.abh-btn-secondary {
+  background: rgba(255, 255, 255, 0.94);
+  color: #0c6b4f;
+  border: 1px solid rgba(12, 107, 79, 0.28);
+}
+
+.abh-btn-secondary:hover {
+  transform: translateY(-2px);
+  background: #0c6b4f;
+  color: #ffffff;
+}
+
+.abh-metrics {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.abh-metric-card {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(22, 24, 22, 0.14);
+  border-radius: 12px;
+  padding: 11px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.abh-metric-card strong {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  color: #161816;
+}
+
+.abh-metric-card em {
+  font-style: normal;
+  color: #c37b09;
+}
+
+.abh-metric-card span {
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #3f4541;
+  line-height: 1.3;
+}
+
+/* ---------- Right Visual Showcase ---------- */
+.abh-visual {
+  min-width: 0;
+}
+
+.abh-visual-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.abh-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.abh-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(22, 24, 22, 0.12);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  color: #161816;
+}
+
+.abh-pill__icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(12, 107, 79, 0.12);
+  color: #0c6b4f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.abh-pill__icon.is-gold {
+  background: rgba(195, 123, 9, 0.14);
+  color: #c37b09;
+}
+
+.abh-frame-stack {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.abh-frame-main,
+.abh-frame-inset {
+  margin: 0;
+  border-radius: 14px;
+  border: 1.5px solid #181a18;
+  overflow: hidden;
+  background: #161816;
+  height: 185px;
+}
+
+.abh-frame-main img,
+.abh-frame-inset img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.abh-nameplate {
+  background: linear-gradient(135deg, #0b241b 0%, #0c6b4f 100%);
+  border: 1px solid rgba(195, 123, 9, 0.5);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.abh-nameplate__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.abh-nameplate__info strong {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.abh-nameplate__info span {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.abh-nameplate__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   8-Breakpoint Responsive System (320, 375, 430, 768, 1024, 1280, 1440, 1920)
+   ========================================================================== */
+
+/* 2. Mobile: 375px */
+@media (min-width: 375px) {
+  .abh-bleed {
+    margin-inline: -14px;
+    margin-top: -94px;
+  }
+
+
+  .abh-title {
+    font-size: 32px;
+  }
+
+  .abh-frame-main,
+  .abh-frame-inset {
+    height: 205px;
+  }
+}
+
+/* 3. Mobile Large: 430px */
+@media (min-width: 430px) {
+  .abh-bleed {
+    margin-inline: -18px;
+    margin-top: -96px;
+  }
+
+  .abh-title {
+    font-size: 36px;
+  }
+
+  .abh-metric-card strong {
+    font-size: 24px;
+  }
+
+  .abh-metric-card span {
+    font-size: 11.5px;
+  }
+
+  .abh-frame-main,
+  .abh-frame-inset {
+    height: 230px;
+  }
+}
+
+/* 4. Tablet: 768px */
+@media (min-width: 768px) {
+
+  .abh-sage-polygon {
+    clip-path: polygon(58% 0%, 100% 0%, 100% 76%, 48% 100%, 0% 100%, 0% 42%, 34% 12%);
+  }
+
+  .abh-container {
+    max-width: 768px;
+  }
+
+  .abh-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 28px;
+  }
+
+  .abh-title {
+    font-size: 38px;
+  }
+
+  .abh-desc {
+    font-size: 14px;
+  }
+
+  .abh-frame-main,
+  .abh-frame-inset {
+    height: 250px;
+  }
+}
+
+/* 5. Laptop: 1024px */
+@media (min-width: 1024px) {
+
+
+  .abh-container {
+    max-width: 1024px;
+  }
+
+  .abh-grid {
+    gap: 38px;
+  }
+
+  .abh-title {
+    font-size: 44px;
+  }
+
+  .abh-desc {
+    font-size: 14.5px;
+  }
+
+  .abh-metric-card {
+    padding: 14px 12px;
+  }
+
+  .abh-metric-card strong {
+    font-size: 28px;
+  }
+
+  .abh-frame-main,
+  .abh-frame-inset {
+    height: 280px;
+  }
+}
+
+/* 6. Desktop: 1280px */
+@media (min-width: 1280px) {
+  .abh-container {
+    max-width: 1280px;
+  }
+
+  .abh-grid {
+    gap: 50px;
+  }
+
+  .abh-title {
+    font-size: 50px;
+  }
+
+  .abh-desc {
+    font-size: 15px;
+  }
+
+  .abh-frame-main,
+  .abh-frame-inset {
+    height: 315px;
+  }
+
+  .abh-nameplate {
+    padding: 14px 18px;
+  }
+
+  .abh-nameplate__info strong {
+    font-size: 16px;
+  }
+}
+
+/* 7. Large Desktop: 1440px */
+@media (min-width: 1440px) {
+
+  .abh-container {
+    max-width: 1440px;
+  }
+
+  .abh-grid {
+    gap: 60px;
+  }
+
+  .abh-title {
+    font-size: 56px;
+  }
+
+  .abh-desc {
+    font-size: 15.5px;
+  }
+
+  .abh-frame-main,
+  .abh-frame-inset {
+    height: 345px;
+  }
+
+  .abh-metric-card strong {
+    font-size: 32px;
+  }
+}
+
+/* 8. Extra Large: 1920px */
+@media (min-width: 1920px) {
+
+  .abh-container {
+    max-width: 1840px;
+  }
+
+  .abh-grid {
+    gap: 80px;
+  }
+
+  .abh-title {
+    font-size: 66px;
+  }
+
+  .abh-desc {
+    font-size: 17px;
+  }
+
+  .abh-btn-primary,
+  .abh-btn-secondary {
+    padding: 13px 26px;
+    font-size: 14.5px;
+  }
+
+  .abh-frame-main,
+  .abh-frame-inset {
+    height: 400px;
+  }
+
+  .abh-metric-card strong {
+    font-size: 38px;
+  }
+
+  .abh-metric-card span {
+    font-size: 13px;
+  }
+}

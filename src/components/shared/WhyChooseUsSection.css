@@ -1,0 +1,497 @@
+/* ==========================================================================
+   Why Choose Us Section — Radial Medallion Hub Layout
+   Inspired by symmetric 2-left / center-medallion / 2-right composition,
+   themed strictly in RAP Venture palette:
+   #0C6B4F (Emerald), #39C958 (Signal Green), #C37B09 (Gold), #161816 (Ink),
+   #f1f2ef (Architectural Canvas), #FFFFFF (Luminous Core).
+   Fonts: Archivo (title & pillars) + DM Sans (descriptions)
+   Breakpoints: 320, 375, 430, 768, 1024, 1280, 1440, 1920
+   ========================================================================== */
+
+.why-hub-bleed {
+  width: auto;
+  margin-inline: -12px;
+}
+
+.why-hub {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  color: #161816;
+  font-family: var(--font-body);
+  border-top: 1px solid rgba(22, 24, 22, 0.08);
+}
+
+.why-hub__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px 14px 48px;
+}
+
+/* ---------- Centered Headline ---------- */
+.why-hub__header {
+  text-align: center;
+  margin: 0 auto 28px;
+  max-width: 760px;
+}
+
+.why-hub__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #161816;
+}
+
+.why-hub__title span {
+  color: #0c6b4f;
+}
+
+/* ---------- Main 3-Zone Symmetric Layout ---------- */
+.why-hub__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.why-hub__col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.why-hub__item {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.why-hub__item-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #161816;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(22, 24, 22, 0.14);
+  position: relative;
+}
+
+.why-hub__item-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(90deg, #0c6b4f 0%, #c37b09 100%);
+  border-radius: 999px;
+}
+
+.why-hub__item-desc {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.62;
+  color: #363d37;
+}
+
+/* ---------- Center Illuminated Medallion With RAP Logo ---------- */
+.why-hub__center {
+  order: -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0;
+}
+
+.why-hub__halo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 214px;
+  height: 214px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+      rgba(255, 255, 255, 0.92) 55%,
+      rgba(12, 107, 79, 0.08) 74%,
+      transparent 100%);
+}
+
+.why-hub__medallion {
+  position: relative;
+  width: 186px;
+  height: 186px;
+  border-radius: 50%;
+  padding: 10px;
+  background: linear-gradient(145deg,
+      #d49b38 0%,
+      #c37b09 24%,
+      #0c6b4f 56%,
+      #1b8c68 78%,
+      #d8a142 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Orbiting luminous arc ring inspired by the Swissgrams coin illumination */
+.why-hub__orbit-svg {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  pointer-events: none;
+  animation: whyHubOrbitSpin 16s linear infinite;
+}
+
+@keyframes whyHubOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.why-hub__core {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #ffffff 0%, #f5f7f4 68%, #e4ece4 100%);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 3px 12px rgba(12, 107, 79, 0.12),
+    0 0 0 1px rgba(195, 123, 9, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.why-hub__logo {
+  display: block;
+  width: 100%;
+  max-width: 120px;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why-hub__orbit-svg {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   8-Breakpoint Responsive System (320, 375, 430, 768, 1024, 1280, 1440, 1920)
+   ========================================================================== */
+
+/* 2. Mobile: 375px */
+@media (min-width: 375px) {
+  .why-hub-bleed {
+    margin-inline: -14px;
+  }
+
+  .why-hub__inner {
+    padding: 44px 16px 52px;
+  }
+
+  .why-hub__title {
+    font-size: 28px;
+  }
+
+  .why-hub__halo {
+    width: 236px;
+    height: 236px;
+  }
+
+  .why-hub__medallion {
+    width: 206px;
+    height: 206px;
+  }
+
+  .why-hub__logo {
+    max-width: 132px;
+  }
+}
+
+/* 3. Mobile Large: 430px */
+@media (min-width: 430px) {
+  .why-hub-bleed {
+    margin-inline: -18px;
+  }
+
+  .why-hub__inner {
+    padding: 48px 20px 56px;
+  }
+
+  .why-hub__title {
+    font-size: 31px;
+  }
+
+  .why-hub__halo {
+    width: 256px;
+    height: 256px;
+  }
+
+  .why-hub__medallion {
+    width: 224px;
+    height: 224px;
+  }
+
+  .why-hub__logo {
+    max-width: 146px;
+  }
+}
+
+/* 4. Tablet: 768px */
+@media (min-width: 768px) {
+  .why-hub-bleed {
+    margin-inline: -24px;
+  }
+
+  .why-hub__inner {
+    padding: 58px 28px 68px;
+  }
+
+  .why-hub__title {
+    font-size: 36px;
+  }
+
+  .why-hub__header {
+    margin-bottom: 36px;
+  }
+
+  .why-hub__layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 36px;
+  }
+
+  .why-hub__center {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+
+  .why-hub__halo {
+    width: 274px;
+    height: 274px;
+  }
+
+  .why-hub__medallion {
+    width: 242px;
+    height: 242px;
+  }
+
+  .why-hub__logo {
+    max-width: 156px;
+  }
+}
+
+/* 5. Laptop: 1024px (Full 3-Column Swissgrams Radial Composition) */
+@media (min-width: 1024px) {
+  .why-hub-bleed {
+    margin-inline: -24px;
+  }
+
+  .why-hub__inner {
+    padding: 68px 36px 76px;
+  }
+
+  .why-hub__header {
+    margin-bottom: 44px;
+  }
+
+  .why-hub__title {
+    font-size: 40px;
+  }
+
+  .why-hub__layout {
+    grid-template-columns: 1fr 276px 1fr;
+    gap: 30px;
+    align-items: center;
+  }
+
+  .why-hub__center {
+    grid-column: auto;
+    order: 0;
+  }
+
+  .why-hub__col {
+    gap: 36px;
+  }
+
+  .why-hub__item-title {
+    font-size: 18px;
+  }
+
+  .why-hub__halo {
+    width: 276px;
+    height: 276px;
+  }
+
+  .why-hub__medallion {
+    width: 244px;
+    height: 244px;
+    padding: 12px;
+  }
+
+  .why-hub__logo {
+    max-width: 158px;
+  }
+}
+
+/* 6. Desktop: 1280px */
+@media (min-width: 1280px) {
+  .why-hub-bleed {
+    margin-inline: -28px;
+  }
+
+  .why-hub__inner {
+    padding: 78px 52px 88px;
+  }
+
+  .why-hub__header {
+    margin-bottom: 52px;
+  }
+
+  .why-hub__title {
+    font-size: 44px;
+  }
+
+  .why-hub__layout {
+    grid-template-columns: 1fr 316px 1fr;
+    gap: 44px;
+  }
+
+  .why-hub__col {
+    gap: 44px;
+  }
+
+  .why-hub__item-title {
+    font-size: 19px;
+  }
+
+  .why-hub__item-desc {
+    font-size: 14px;
+  }
+
+  .why-hub__halo {
+    width: 316px;
+    height: 316px;
+  }
+
+  .why-hub__medallion {
+    width: 280px;
+    height: 280px;
+    padding: 14px;
+  }
+
+  .why-hub__logo {
+    max-width: 184px;
+  }
+}
+
+/* 7. Large Desktop: 1440px */
+@media (min-width: 1440px) {
+  .why-hub-bleed {
+    margin-inline: -36px;
+  }
+
+  .why-hub__inner {
+    padding: 88px 64px 98px;
+  }
+
+  .why-hub__title {
+    font-size: 48px;
+  }
+
+  .why-hub__layout {
+    grid-template-columns: 1fr 348px 1fr;
+    gap: 56px;
+  }
+
+  .why-hub__col {
+    gap: 50px;
+  }
+
+  .why-hub__halo {
+    width: 348px;
+    height: 348px;
+  }
+
+  .why-hub__medallion {
+    width: 308px;
+    height: 308px;
+  }
+
+  .why-hub__logo {
+    max-width: 204px;
+  }
+}
+
+/* 8. Extra Large: 1920px */
+@media (min-width: 1920px) {
+  .why-hub-bleed {
+    margin-inline: -56px;
+  }
+
+  .why-hub__inner {
+    padding: 102px 84px 116px;
+  }
+
+  .why-hub__header {
+    margin-bottom: 64px;
+  }
+
+  .why-hub__title {
+    font-size: 56px;
+  }
+
+  .why-hub__layout {
+    grid-template-columns: 1fr 410px 1fr;
+    gap: 72px;
+  }
+
+  .why-hub__col {
+    gap: 60px;
+  }
+
+  .why-hub__item-title {
+    font-size: 22px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+  }
+
+  .why-hub__item-desc {
+    font-size: 15.5px;
+    line-height: 1.7;
+  }
+
+  .why-hub__halo {
+    width: 410px;
+    height: 410px;
+  }
+
+  .why-hub__medallion {
+    width: 364px;
+    height: 364px;
+    padding: 16px;
+  }
+
+  .why-hub__logo {
+    max-width: 242px;
+  }
+}

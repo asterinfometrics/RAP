@@ -1,0 +1,699 @@
+/* ==========================================================================
+   Testimonials Section — Left Editorial + Testimonial Box | Right 3 Video Cards
+   Matched to uploaded reference composition (media_1796905135820_321dbf80.jpg)
+   on clean transparent/white canvas with RAP Venture theme & 8 breakpoints.
+   Fonts: Archivo (headings, video titles, author) + DM Sans (quotes, subtitles)
+   Breakpoints: 320, 375, 430, 768, 1024, 1280, 1440, 1920
+   ========================================================================== */
+
+.tm-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* ---------- Left Column: Heading + Testimonial Box Card ---------- */
+.tm-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  min-width: 0;
+  height: 100%;
+}
+
+.tm-heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tm-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: #161816;
+}
+
+.tm-title span {
+  color: #0c6b4f;
+}
+
+.tm-desc {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #4c514d;
+  max-width: 40ch;
+}
+
+/* Testimonial Box Card on Left */
+.tm-testimonial-box {
+  width: 100%;
+  flex: 1 1 auto;
+  background: #ffffff;
+  border: 1.5px solid rgba(22, 24, 22, 0.14);
+  border-left: 3.5px solid #0c6b4f;
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.tm-box-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: tmFadeSlide 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes tmFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tm-box-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tm-box-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #c37b09;
+  font-size: 14px;
+}
+
+.tm-box-stars b {
+  margin-left: 6px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  color: #161816;
+}
+
+.tm-box-tag {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0c6b4f;
+  background: rgba(12, 107, 79, 0.09);
+  padding: 4px 8px;
+  border-radius: 999px;
+}
+
+.tm-box-quote {
+  margin: 0;
+  min-height: 5.2em;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.6;
+  color: #242925;
+}
+
+.tm-box-footer {
+  padding-top: 10px;
+  border-top: 1px solid rgba(22, 24, 22, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tm-box-author {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  animation: tmFadeSlide 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tm-box-author strong {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: #161816;
+}
+
+.tm-box-author span {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #0c6b4f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tm-box-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.tm-nav-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(12, 107, 79, 0.28);
+  background: #ffffff;
+  color: #0c6b4f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.tm-nav-arrow:hover {
+  background: #0c6b4f;
+  border-color: #0c6b4f;
+  color: #ffffff;
+}
+
+/* ---------- Right Column: Equal-Height Auto-Moving Swiper Carousel ---------- */
+.tm-right {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: 6px;
+  margin-top: -6px;
+  overflow: hidden;
+}
+
+.tm-videos-swiper {
+  width: 100%;
+  max-width: 100%;
+  display: flex !important;
+  flex-direction: column;
+  flex: 1 1 auto;
+  overflow: visible !important;
+}
+
+.tm-videos-swiper .swiper-wrapper {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: stretch;
+}
+
+.tm-videos-swiper .swiper-slide {
+  height: auto !important;
+  display: flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  padding: 2px 0;
+}
+
+.tm-video-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  flex: 1 1 auto;
+  padding: 0;
+  text-align: left;
+  background: #ffffff;
+  border: 1.5px solid rgba(22, 24, 22, 0.14);
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 220ms ease, border-color 220ms ease;
+}
+
+.tm-video-card:hover,
+.tm-video-card.is-selected {
+  border-color: #0c6b4f;
+}
+
+.tm-video-card:hover {
+  transform: translateY(-4px);
+}
+
+.tm-video-card.is-playing {
+  border-color: #0c6b4f;
+}
+
+.tm-video-card:focus-visible {
+  outline: 2px solid #0c6b4f;
+  outline-offset: 2px;
+}
+
+/* Dark Top Header Strip Inside Video Card (Matching Reference Top Strip) */
+.tm-vc-top {
+  width: 100%;
+  background: #111513;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tm-vc-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.tm-vc-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.tm-vc-top-text {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.tm-vc-top-text strong {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tm-vc-top-text small {
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Middle Tall Poster Frame With Play Button */
+.tm-vc-media {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 196px;
+  aspect-ratio: 1 / 0.96;
+  overflow: hidden;
+  background: #0b0f14;
+}
+
+.tm-vc-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 6s ease-out;
+}
+
+.tm-video-card:hover .tm-vc-media img {
+  transform: scale(1.05);
+}
+
+.tm-video-card.is-playing .tm-vc-media img {
+  transform: scale(1.1);
+}
+
+.tm-vc-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 15, 20, 0.14) 0%,
+    rgba(11, 15, 20, 0.12) 60%,
+    rgba(11, 15, 20, 0.45) 100%
+  );
+  pointer-events: none;
+}
+
+.tm-vc-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(12, 107, 79, 0.9);
+  border: 1px solid rgba(57, 201, 88, 0.45);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Center Play Pill (Matching Uploaded Reference Red/Brand Play Center) */
+.tm-vc-play-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 54px;
+  height: 38px;
+  border-radius: 10px;
+  background: #dc2626;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.tm-video-card:hover .tm-vc-play-btn {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.tm-video-card.is-playing .tm-vc-play-btn {
+  background: #0c6b4f;
+  border: 1px solid rgba(57, 201, 88, 0.65);
+}
+
+.tm-vc-duration {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: rgba(11, 15, 20, 0.78);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.tm-vc-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3.5px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.tm-vc-progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #39c958 0%, #c37b09 100%);
+  transition: width 150ms linear;
+}
+
+/* Bottom White Speaker Name Strip Inside Video Card */
+.tm-vc-bottom {
+  width: 100%;
+  min-height: 48px;
+  flex-shrink: 0;
+  background: #ffffff;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tm-vc-speaker {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #161816;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tm-vc-loc {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #0c6b4f;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-vc-media img,
+  .tm-box-content,
+  .tm-box-author {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   8-Breakpoint Responsive System (320, 375, 430, 768, 1024, 1280, 1440, 1920)
+   ========================================================================== */
+
+/* 2. Mobile: 375px */
+@media (min-width: 375px) {
+  .tm-title {
+    font-size: 28px;
+  }
+}
+
+/* 3. Mobile Large: 430px — still 1 auto-moving video cleanly framed */
+@media (min-width: 430px) {
+  .tm-title {
+    font-size: 31px;
+  }
+}
+
+/* 4. Tablet: 768px — Stacked Left Testimonial Box + Full-Width 3-Video Grid */
+@media (min-width: 768px) {
+  .tm-split {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .tm-desc {
+    max-width: 58ch;
+    font-size: 14px;
+  }
+
+  .tm-title {
+    font-size: 32px;
+  }
+
+  .tm-vc-speaker {
+    font-size: 12.5px;
+  }
+}
+
+/* 5. Laptop: 1024px — Split Left Testimonial + Right 3 Video Cards */
+@media (min-width: 1024px) {
+  .tm-split {
+    grid-template-columns: 0.72fr 1.28fr;
+    gap: 24px;
+  }
+
+  .tm-title {
+    font-size: 34px;
+  }
+
+  .tm-desc {
+    font-size: 14px;
+  }
+
+  .tm-vc-top {
+    padding: 8px 10px;
+    gap: 7px;
+  }
+
+  .tm-vc-avatar {
+    width: 24px;
+    height: 24px;
+    padding: 3px;
+  }
+
+  .tm-vc-top-text strong {
+    font-size: 11px;
+  }
+
+  .tm-vc-top-text small {
+    font-size: 9.5px;
+  }
+
+  .tm-vc-badge {
+    top: 8px;
+    left: 8px;
+    padding: 3px 7px;
+    font-size: 8.5px;
+  }
+
+  .tm-vc-play-btn {
+    width: 42px;
+    height: 30px;
+    font-size: 15px;
+  }
+
+  .tm-vc-bottom {
+    padding: 10px 10px;
+  }
+
+  .tm-vc-speaker {
+    font-size: 12px;
+  }
+
+  .tm-vc-loc {
+    font-size: 9.5px;
+  }
+}
+
+/* 6. Desktop: 1280px */
+@media (min-width: 1280px) {
+  .tm-split {
+    grid-template-columns: 0.68fr 1.32fr;
+    gap: 30px;
+  }
+
+  .tm-title {
+    font-size: 38px;
+  }
+
+  .tm-desc {
+    font-size: 14.5px;
+  }
+
+  .tm-testimonial-box {
+    padding: 20px 22px;
+  }
+
+  .tm-vc-top {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .tm-vc-avatar {
+    width: 28px;
+    height: 28px;
+  }
+
+  .tm-vc-top-text strong {
+    font-size: 12px;
+  }
+
+  .tm-vc-top-text small {
+    font-size: 10px;
+  }
+
+  .tm-vc-badge {
+    top: 10px;
+    left: 10px;
+    padding: 4px 8px;
+    font-size: 9px;
+  }
+
+  .tm-vc-play-btn {
+    width: 48px;
+    height: 34px;
+    font-size: 17px;
+  }
+
+  .tm-vc-bottom {
+    padding: 12px 13px;
+  }
+
+  .tm-vc-speaker {
+    font-size: 13px;
+  }
+
+  .tm-vc-loc {
+    font-size: 10.5px;
+  }
+}
+
+/* 7. Large Desktop: 1440px */
+@media (min-width: 1440px) {
+  .tm-split {
+    grid-template-columns: 0.66fr 1.34fr;
+    gap: 36px;
+  }
+
+  .tm-title {
+    font-size: 42px;
+  }
+
+  .tm-box-quote {
+    font-size: 14.5px;
+  }
+
+  .tm-vc-play-btn {
+    width: 52px;
+    height: 36px;
+    font-size: 19px;
+  }
+
+  .tm-vc-speaker {
+    font-size: 14px;
+  }
+
+  .tm-vc-loc {
+    font-size: 11px;
+  }
+}
+
+/* 8. Extra Large: 1920px */
+@media (min-width: 1920px) {
+  .tm-split {
+    grid-template-columns: 0.64fr 1.36fr;
+    gap: 48px;
+  }
+
+  .tm-title {
+    font-size: 50px;
+  }
+
+  .tm-desc {
+    font-size: 16px;
+  }
+
+  .tm-testimonial-box {
+    padding: 24px 26px;
+    gap: 14px;
+  }
+
+  .tm-box-quote {
+    font-size: 16px;
+  }
+
+  .tm-box-author strong {
+    font-size: 16px;
+  }
+
+  .tm-vc-play-btn {
+    width: 60px;
+    height: 42px;
+    font-size: 21px;
+  }
+
+  .tm-vc-speaker {
+    font-size: 15.5px;
+  }
+
+  .tm-vc-loc {
+    font-size: 12px;
+  }
+}

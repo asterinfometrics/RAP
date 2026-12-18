@@ -1,0 +1,333 @@
+/* ==========================================================================
+   AboutMissionVisionSection — Concentric Target & Precision Flying Arrows
+   Breakpoints: 320, 375, 430, 768, 1024, 1280, 1440, 1920
+   ========================================================================== */
+
+.ab-mv-header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 28px;
+}
+
+.ab-mv-subtitle {
+  margin: 0 auto;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #4c514d;
+  max-width: 52ch;
+}
+
+.ab-mv-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.ab-mv-center {
+  order: -1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ab-mv-svg {
+  width: 210px;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.ab-mv-pulse-ring {
+  transform-origin: 158px 176px;
+  animation: abMvPulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes abMvPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+.ab-mv-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ab-mv-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 12px;
+  outline: none;
+  transition: transform 200ms ease;
+}
+
+.ab-mv-item:focus-visible .ab-mv-badge {
+  outline: 2px solid #0c6b4f;
+  outline-offset: 4px;
+}
+
+.ab-mv-item--left {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+.ab-mv-item:hover,
+.ab-mv-item.is-highlighted {
+  transform: translateY(-2px);
+}
+
+.ab-mv-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.ab-mv-badge.is-gold {
+  background: linear-gradient(135deg, #d88f13 0%, #c37b09 100%);
+  box-shadow: 0 0 0 6px rgba(195, 123, 9, 0.14);
+}
+
+.ab-mv-badge.is-green {
+  background: linear-gradient(135deg, #168563 0%, #0c6b4f 100%);
+  box-shadow: 0 0 0 6px rgba(12, 107, 79, 0.14);
+}
+
+.ab-mv-badge.is-blue {
+  background: linear-gradient(135deg, #2b61ec 0%, #1d4ed8 100%);
+  box-shadow: 0 0 0 6px rgba(29, 78, 216, 0.14);
+}
+
+.ab-mv-badge.is-ink {
+  background: linear-gradient(135deg, #2a312c 0%, #161816 100%);
+  box-shadow: 0 0 0 6px rgba(22, 24, 22, 0.11);
+}
+
+.ab-mv-item.is-highlighted .ab-mv-badge {
+  transform: scale(1.08);
+}
+
+.ab-mv-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ab-mv-text h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #0c6b4f;
+}
+
+.ab-mv-item.is-gold .ab-mv-text h3 {
+  color: #b46d04;
+}
+
+.ab-mv-item.is-blue .ab-mv-text h3 {
+  color: #1d4ed8;
+}
+
+.ab-mv-item.is-ink .ab-mv-text h3 {
+  color: #161816;
+}
+
+.ab-mv-text p {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #4c514d;
+  max-width: 34ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-mv-badge,
+  .ab-mv-pulse-ring {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* 2. Mobile: 375px */
+@media (min-width: 375px) {
+  .ab-mv-svg {
+    width: 235px;
+  }
+}
+
+/* 3. Mobile Large: 430px */
+@media (min-width: 430px) {
+  .ab-mv-svg {
+    width: 255px;
+  }
+
+  .ab-mv-badge {
+    width: 52px;
+    height: 52px;
+    font-size: 17px;
+  }
+}
+
+/* 4. Tablet: 768px */
+@media (min-width: 768px) {
+  .ab-mv-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 28px;
+  }
+
+  .ab-mv-center {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+
+  .ab-mv-svg {
+    width: 260px;
+  }
+
+  .ab-mv-subtitle {
+    font-size: 14px;
+  }
+}
+
+/* 5. Laptop: 1024px */
+@media (min-width: 1024px) {
+  .ab-mv-header {
+    margin-bottom: 36px;
+  }
+
+  .ab-mv-layout {
+    grid-template-columns: 1fr auto 1fr;
+    gap: 26px;
+    align-items: center;
+  }
+
+  .ab-mv-center {
+    grid-column: auto;
+    order: 0;
+  }
+
+  .ab-mv-svg {
+    width: 270px;
+  }
+
+  .ab-mv-col {
+    gap: 34px;
+  }
+
+  .ab-mv-item--left {
+    flex-direction: row;
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  .ab-mv-badge {
+    width: 56px;
+    height: 56px;
+    font-size: 18px;
+  }
+}
+
+/* 6. Desktop: 1280px */
+@media (min-width: 1280px) {
+  .ab-mv-layout {
+    gap: 36px;
+  }
+
+  .ab-mv-svg {
+    width: 310px;
+  }
+
+  .ab-mv-col {
+    gap: 42px;
+  }
+
+  .ab-mv-badge {
+    width: 60px;
+    height: 60px;
+    font-size: 19px;
+  }
+
+  .ab-mv-text h3 {
+    font-size: 16.5px;
+  }
+
+  .ab-mv-text p {
+    font-size: 13.5px;
+  }
+}
+
+/* 7. Large Desktop: 1440px */
+@media (min-width: 1440px) {
+  .ab-mv-svg {
+    width: 340px;
+  }
+
+  .ab-mv-layout {
+    gap: 44px;
+  }
+}
+
+/* 8. Extra Large: 1920px */
+@media (min-width: 1920px) {
+  .ab-mv-header {
+    max-width: 780px;
+    margin-bottom: 48px;
+  }
+
+  .ab-mv-subtitle {
+    font-size: 16px;
+  }
+
+  .ab-mv-layout {
+    gap: 56px;
+  }
+
+  .ab-mv-svg {
+    width: 400px;
+  }
+
+  .ab-mv-col {
+    gap: 52px;
+  }
+
+  .ab-mv-badge {
+    width: 68px;
+    height: 68px;
+    font-size: 22px;
+  }
+
+  .ab-mv-text h3 {
+    font-size: 19px;
+  }
+
+  .ab-mv-text p {
+    font-size: 15px;
+  }
+}

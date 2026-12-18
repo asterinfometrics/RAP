@@ -1,0 +1,552 @@
+/* ==========================================================================
+   Latest Updates Section — Stepped Architectural Cutout Cards (2x2 Gallery)
+   Matches uploaded UI geometry in RAP Venture's theme & 8 breakpoints:
+   Canvas: #f1f2ef with sage-green polygon & white blueprint gridlines
+   Overlay stepped panel: #f1f2ef architectural block, #161816 ink,
+   #0C6B4F emerald tags/icons, #39C958 signal dot, 'Archivo' + 'DM Sans'
+   Breakpoints: 320, 375, 430, 768, 1024, 1280, 1440, 1920
+   ========================================================================== */
+
+.lu-bleed {
+  width: auto;
+  margin-inline: -12px;
+}
+
+.lu-section {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  color: #161816;
+  font-family: var(--font-body);
+  border-top: 1px solid rgba(22, 24, 22, 0.08);
+}
+
+.lu-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 14px 36px;
+}
+
+/* ---------- Section Header ---------- */
+.lu-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.lu-header__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.lu-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #0c6b4f;
+}
+
+.lu-kicker__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #39c958;
+}
+
+.lu-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: #161816;
+}
+
+.lu-title span {
+  color: #0c6b4f;
+}
+
+.lu-subtitle {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #242925;
+  max-width: 58ch;
+}
+
+/* ---------- 2x2 Architectural Gallery Grid ---------- */
+.lu-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.lu-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #161816;
+  text-decoration: none;
+  color: #161816;
+  border: 1.5px solid rgba(22, 24, 22, 0.14);
+  transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.lu-card:hover {
+  transform: translateY(-4px);
+  border-color: #0c6b4f;
+}
+
+.lu-card:focus-visible {
+  outline: 2px solid #0c6b4f;
+  outline-offset: 3px;
+}
+
+.lu-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lu-card:hover .lu-card__img {
+  transform: scale(1.05);
+}
+
+.lu-card__img--tower {
+  object-position: 50% 35%;
+}
+
+.lu-card__img--courtyard {
+  object-position: 56% 42%;
+}
+
+.lu-card__img--lake {
+  object-position: 78% 45%;
+}
+
+.lu-card__img--plaza {
+  object-position: 22% 40%;
+}
+
+/* Top-right crisp architectural launch badge */
+.lu-card__launch-pill {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: rgba(20, 22, 20, 0.84);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+
+/* ---------- Signature Stepped L-Shaped Architectural Panel ---------- */
+.lu-notch-panel {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 3;
+  width: calc(100% - 24px);
+  max-width: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  filter: drop-shadow(0 8px 20px rgba(17, 24, 20, 0.14));
+}
+
+/* Top protruding step */
+.lu-notch-top {
+  background: #ffffff;
+  padding: 9px 14px 6px;
+  min-width: 62%;
+  max-width: 82%;
+  border-radius: 4px 4px 0 0;
+}
+
+.lu-notch-title {
+  margin: 0 0 2px;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: #161816;
+}
+
+.lu-notch-loc {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #0c6b4f;
+}
+
+/* Bottom wider tier */
+.lu-notch-bottom {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  padding: 6px 14px 10px;
+  border-radius: 0 4px 4px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.lu-notch-plus-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lu-notch-price {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: #242925;
+}
+
+.lu-notch-plus {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(12, 107, 79, 0.1);
+  color: #0c6b4f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 200ms ease, background-color 200ms ease, color 200ms ease;
+}
+
+.lu-card:hover .lu-notch-plus {
+  transform: rotate(90deg);
+  background: #0c6b4f;
+  color: #ffffff;
+}
+
+.lu-notch-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lu-inside {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.lu-inside__label {
+  font-size: 10px;
+  font-weight: 600;
+  color: #4c514d;
+}
+
+.lu-inside__icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.lu-inside__circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(22, 24, 22, 0.25);
+  background: #ffffff;
+  color: #0c6b4f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+}
+
+.lu-status-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  line-height: 1.15;
+}
+
+.lu-status-stack small {
+  font-size: 10px;
+  font-weight: 500;
+  color: #4c514d;
+}
+
+.lu-status-stack strong {
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #0c6b4f;
+}
+
+/* Mobile sage polygon adjustment */
+@media (max-width: 767px) {
+  .lu-sage-polygon {
+    clip-path: polygon(0% 0%, 60% 0%, 24% 100%, 0% 100%);
+  }
+}
+
+/* ==========================================================================
+   8-Breakpoint Responsive System (320, 375, 430, 768, 1024, 1280, 1440, 1920)
+   ========================================================================== */
+
+/* 2. Mobile: 375px */
+@media (min-width: 375px) {
+  .lu-bleed {
+    margin-inline: -14px;
+  }
+
+  .lu-inner {
+    padding: 32px 16px 40px;
+  }
+
+  .lu-title {
+    font-size: 28px;
+  }
+}
+
+/* 3. Mobile Large: 430px */
+@media (min-width: 430px) {
+  .lu-bleed {
+    margin-inline: -18px;
+  }
+
+  .lu-inner {
+    padding: 34px 20px 42px;
+  }
+
+  .lu-title {
+    font-size: 31px;
+  }
+
+  .lu-card {
+    aspect-ratio: 16 / 10;
+  }
+
+  .lu-notch-panel {
+    left: 16px;
+    bottom: 16px;
+    max-width: 300px;
+  }
+}
+
+/* 4. Tablet: 768px (2-Column Compact Gallery Grid) */
+@media (min-width: 768px) {
+  .lu-bleed {
+    margin-inline: -24px;
+  }
+
+  .lu-inner {
+    max-width: 768px;
+    padding: 40px 28px 48px;
+  }
+
+  .lu-header {
+    flex-direction: row;
+    align-items: flex-end;
+    margin-bottom: 22px;
+  }
+
+  .lu-title {
+    font-size: 34px;
+  }
+
+  .lu-subtitle {
+    font-size: 14px;
+  }
+
+  .lu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+/* 5. Laptop: 1024px */
+@media (min-width: 1024px) {
+  .lu-bleed {
+    margin-inline: -24px;
+  }
+
+  .lu-inner {
+    max-width: 1024px;
+    padding: 44px 36px 52px;
+  }
+
+  .lu-title {
+    font-size: 40px;
+  }
+
+  .lu-subtitle {
+    font-size: 15px;
+  }
+
+  .lu-card {
+    aspect-ratio: 16 / 9.5;
+  }
+
+  .lu-grid {
+    gap: 24px;
+  }
+
+  .lu-notch-panel {
+    left: 18px;
+    bottom: 18px;
+    max-width: 310px;
+  }
+
+  .lu-notch-title {
+    font-size: 15px;
+  }
+}
+
+/* 6. Desktop: 1280px */
+@media (min-width: 1280px) {
+  .lu-bleed {
+    margin-inline: -28px;
+  }
+
+  .lu-inner {
+    max-width: 1280px;
+    padding: 48px 52px 58px;
+  }
+
+  .lu-title {
+    font-size: 44px;
+  }
+
+  .lu-grid {
+    gap: 26px;
+  }
+
+  .lu-notch-panel {
+    left: 20px;
+    bottom: 20px;
+    max-width: 332px;
+  }
+
+  .lu-notch-top {
+    padding: 10px 16px 6px;
+  }
+
+  .lu-notch-bottom {
+    padding: 8px 16px 12px;
+  }
+
+  .lu-notch-title {
+    font-size: 16px;
+  }
+}
+
+/* 7. Large Desktop: 1440px */
+@media (min-width: 1440px) {
+  .lu-bleed {
+    margin-inline: -36px;
+  }
+
+  .lu-inner {
+    max-width: 1440px;
+    padding: 54px 64px 64px;
+  }
+
+  .lu-title {
+    font-size: 48px;
+  }
+
+  .lu-subtitle {
+    font-size: 15.5px;
+  }
+
+  .lu-grid {
+    gap: 30px;
+  }
+
+  .lu-notch-panel {
+    max-width: 356px;
+  }
+}
+
+/* 8. Extra Large: 1920px */
+@media (min-width: 1920px) {
+  .lu-bleed {
+    margin-inline: -56px;
+  }
+
+  .lu-inner {
+    max-width: 1840px;
+    padding: 62px 84px 74px;
+  }
+
+  .lu-title {
+    font-size: 54px;
+  }
+
+  .lu-subtitle {
+    font-size: 16.5px;
+  }
+
+  .lu-grid {
+    gap: 38px;
+  }
+
+  .lu-notch-panel {
+    left: 28px;
+    bottom: 28px;
+    max-width: 420px;
+  }
+
+  .lu-notch-top {
+    padding: 16px 22px 10px;
+  }
+
+  .lu-notch-bottom {
+    padding: 12px 22px 16px;
+  }
+
+  .lu-notch-title {
+    font-size: 18.5px;
+  }
+
+  .lu-notch-loc {
+    font-size: 11px;
+  }
+
+  .lu-inside__circle {
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+  }
+}
